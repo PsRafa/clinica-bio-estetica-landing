@@ -244,17 +244,12 @@
   @media (max-width:860px){ .location-info{padding:60px 24px;} }
   .location-map{
     min-height:340px;
-    background:
-      repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 10%, var(--bg-alt)) 0 2px, transparent 2px 22px),
-      var(--bg);
-    display:flex; align-items:center; justify-content:center; position:relative;
+    position:relative;
+    filter:saturate(.9);
   }
-  .pin{
-    width:52px; height:52px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
-    background:var(--accent-dark); box-shadow:0 10px 24px -8px rgba(0,0,0,.4);
-    display:flex; align-items:center; justify-content:center;
+  .location-map iframe{
+    width:100%; height:100%; min-height:340px; border:0; display:block;
   }
-  .pin span{transform:rotate(45deg); color:#fff; font-size:1.1rem;}
   .info-line{display:flex; gap:14px; margin-bottom:18px; align-items:flex-start;}
   .info-line .ico{color:var(--accent-dark); font-size:1.1rem; margin-top:2px;}
   .info-line b{display:block; font-size:.95rem;}
@@ -515,7 +510,12 @@
     <a class="btn btn-primary" style="margin-top:10px;" href="https://wa.me/5568999143539" target="_blank" rel="noopener">Chamar no WhatsApp</a>
   </div>
   <div class="location-map">
-    <div class="pin"><span>📍</span></div>
+    <iframe
+      src="https://maps.google.com/maps?q=R.+Val%C3%A9rio+Magalh%C3%A3es%2C+118+-+Bosque%2C+Rio+Branco+-+AC%2C+69900-685&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Localização da Clínica Bio Estética no mapa">
+    </iframe>
   </div>
 </section>
 
