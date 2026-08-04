@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Bio Estética | Harmonização Facial & Corporal — Rio Branco, AC</title>
+<meta name="description" content="Harmonização facial e corporal com a Dra. Angélica Rodrigues. Agende sua avaliação em Rio Branco, AC.">
+<style>
+  :root{
+    --bg: #faf7f4;
+    --bg-alt: #f1e9e3;
+    --ink: #2b2420;
+    --ink-soft: #6b5f57;
+    --accent: #a97452;
+    --accent-dark: #7c5238;
+    --gold: #c9a15a;
+    --line: #e4d9d0;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 20px 50px -25px rgba(43,36,32,0.35);
+    --serif: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1c1815; --bg-alt:#241f1b; --ink:#f3ece5; --ink-soft:#c8bcb1;
+      --card:#26211d; --line:#3a322c; --shadow:0 20px 50px -25px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#1c1815; --bg-alt:#241f1b; --ink:#f3ece5; --ink-soft:#c8bcb1;
+    --card:#26211d; --line:#3a322c; --shadow:0 20px 50px -25px rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"]{
+    --bg:#faf7f4; --bg-alt:#f1e9e3; --ink:#2b2420; --ink-soft:#6b5f57;
+    --card:#ffffff; --line:#e4d9d0; --shadow:0 20px 50px -25px rgba(43,36,32,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  img,svg{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent-dark); font-weight:700;
+  }
+  h1,h2,h3{font-family:var(--serif); font-weight:400; line-height:1.15;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px; max-width:1120px; margin:0 auto;
+  }
+  .logo{font-family:var(--serif); font-size:1.3rem; letter-spacing:.02em;}
+  .logo b{color:var(--accent-dark); font-weight:700;}
+  .nav-links{display:flex; gap:28px; font-size:.92rem;}
+  .nav-links a{text-decoration:none; color:var(--ink-soft); transition:color .2s;}
+  .nav-links a:hover{color:var(--accent-dark);}
+  .nav-cta{
+    background:var(--accent-dark); color:#fff !important; padding:10px 20px;
+    border-radius:999px; font-size:.85rem; font-weight:600; text-decoration:none;
+    white-space:nowrap;
+  }
+  .nav-mobile-hide{display:flex;}
+  @media (max-width:760px){ .nav-mobile-hide{display:none;} }
+
+  /* HERO */
+  .hero{
+    position:relative; padding:88px 0 96px;
+    background:
+      radial-gradient(60% 50% at 85% 10%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 70%),
+      radial-gradient(50% 40% at 10% 90%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%),
+      var(--bg-alt);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center;}
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+  .hero h1{font-size:clamp(2.1rem, 4.2vw, 3.4rem); margin:14px 0 18px;}
+  .hero h1 em{font-style:normal; color:var(--accent-dark);}
+  .hero p.lead{font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin-bottom:30px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 26px; border-radius:999px; font-weight:700; font-size:.95rem;
+    text-decoration:none; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    color:#fff; box-shadow:0 14px 30px -12px rgba(124,82,56,.55);
+  }
+  .btn-ghost{
+    background:transparent; color:var(--ink); border:1.5px solid var(--line);
+  }
+  .btn-ghost:hover{border-color:var(--accent);}
+  .trust-row{display:flex; gap:22px; flex-wrap:wrap; font-size:.85rem; color:var(--ink-soft);}
+  .trust-row span{display:flex; align-items:center; gap:6px; font-weight:600; color:var(--ink);}
+  .trust-row .dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
+
+  .hero-card{
+    background:var(--card); border-radius:24px; padding:8px;
+    box-shadow:var(--shadow); border:1px solid var(--line);
+  }
+  .hero-visual{
+    height:420px; border-radius:18px; position:relative; overflow:hidden;
+    background:
+      linear-gradient(160deg, #ecd9c8 0%, #d8b998 35%, #b98a63 70%, #8a5c3c 100%);
+  }
+  .hero-visual::before{
+    content:""; position:absolute; inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 40%),
+               radial-gradient(circle at 80% 80%, rgba(255,255,255,.18), transparent 45%);
+  }
+  .hero-visual .badge{
+    position:absolute; left:18px; bottom:18px; right:18px;
+    background:rgba(255,255,255,.92); color:#3a2c22; border-radius:14px;
+    padding:14px 16px; font-size:.82rem; backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+  }
+  .badge b{font-family:var(--serif); font-size:1.1rem; display:block;}
+
+  /* SECTION generic */
+  section{padding:88px 0;}
+  .section-head{text-align:center; max-width:640px; margin:0 auto 52px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem); margin-top:10px;}
+  .section-head p{color:var(--ink-soft); margin-top:14px; font-size:1.02rem;}
+
+  /* SOCIAL PROOF STRIP */
+  .proof-strip{
+    background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:34px 0;
+  }
+  .proof-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px; text-align:center;
+  }
+  @media (max-width:760px){ .proof-grid{grid-template-columns:repeat(2,1fr);} }
+  .proof-grid .num{font-family:var(--serif); font-size:1.9rem; color:var(--accent-dark);}
+  .proof-grid .label{font-size:.8rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+  .service-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:30px 26px; transition:box-shadow .2s ease, transform .2s ease;
+  }
+  .service-card:hover{box-shadow:var(--shadow); transform:translateY(-4px);}
+  .service-icon{
+    width:46px; height:46px; border-radius:12px; margin-bottom:18px;
+    display:flex; align-items:center; justify-content:center;
+    background:color-mix(in srgb, var(--accent) 16%, transparent);
+    color:var(--accent-dark); font-size:1.3rem;
+  }
+  .service-card h3{font-size:1.15rem; margin-bottom:8px; font-family:var(--sans); font-weight:700;}
+  .service-card p{color:var(--ink-soft); font-size:.92rem;}
+
+  /* BEFORE/AFTER-STYLE RESULTS */
+  .results{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .results-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  @media (max-width:800px){ .results-grid{grid-template-columns:1fr;} }
+  .result-card{
+    border-radius:var(--radius); overflow:hidden; background:var(--card); border:1px solid var(--line);
+  }
+  .result-photo{
+    height:220px;
+    background:linear-gradient(135deg, var(--gold), var(--accent));
+    position:relative;
+  }
+  .result-photo span{
+    position:absolute; top:12px; left:12px; background:rgba(0,0,0,.55); color:#fff;
+    font-size:.7rem; padding:4px 10px; border-radius:999px; letter-spacing:.04em;
+  }
+  .result-card .cap{padding:16px 18px;}
+  .result-card .cap b{display:block; font-size:.95rem; margin-bottom:4px;}
+  .result-card .cap span{color:var(--ink-soft); font-size:.82rem;}
+  .disclaimer{font-size:.72rem; color:var(--ink-soft); text-align:center; margin-top:24px; opacity:.75;}
+
+  /* AUTHORITY / ABOUT DRA */
+  .authority{display:grid; grid-template-columns:.8fr 1.2fr; gap:52px; align-items:center;}
+  @media (max-width:860px){ .authority{grid-template-columns:1fr;} }
+  .doc-photo{
+    aspect-ratio:4/5; border-radius:20px;
+    background:linear-gradient(160deg,#e7cdb6,#a97452 60%,#6f452b);
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+  }
+  .doc-photo::after{
+    content:"Dra. Angélica Rodrigues"; position:absolute; bottom:0; left:0; right:0;
+    padding:18px; font-family:var(--serif); color:#fff; font-size:1.05rem;
+    background:linear-gradient(0deg, rgba(0,0,0,.55), transparent);
+  }
+  .credentials{list-style:none; margin-top:22px; display:grid; gap:12px;}
+  .credentials li{display:flex; gap:10px; font-size:.95rem; color:var(--ink-soft);}
+  .credentials li b{color:var(--ink); font-weight:600;}
+  .check{color:var(--accent-dark); font-weight:700;}
+
+  /* TESTIMONIALS */
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:860px){ .testi-grid{grid-template-columns:1fr;} }
+  .testi-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; font-size:.94rem;
+  }
+  .stars{color:var(--gold); letter-spacing:2px; margin-bottom:12px; font-size:.9rem;}
+  .testi-name{margin-top:16px; font-weight:700; font-size:.88rem;}
+  .testi-tag{font-size:.76rem; color:var(--ink-soft);}
+  .testi-note{
+    text-align:center; font-size:.75rem; color:var(--ink-soft); opacity:.75; margin-top:18px;
+  }
+
+  /* FAQ */
+  .faq{max-width:760px; margin:0 auto;}
+  details{
+    border-bottom:1px solid var(--line); padding:18px 4px;
+  }
+  summary{
+    cursor:pointer; font-weight:600; font-size:1rem; list-style:none;
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:"+"; font-size:1.4rem; color:var(--accent-dark); font-weight:400;}
+  details[open] summary::after{content:"–";}
+  details p{color:var(--ink-soft); margin-top:12px; font-size:.92rem;}
+
+  /* LOCATION */
+  .location{
+    background:var(--bg-alt); border-top:1px solid var(--line);
+    display:grid; grid-template-columns:1fr 1fr; gap:0;
+  }
+  @media (max-width:860px){ .location{grid-template-columns:1fr;} }
+  .location-info{padding:80px 56px;}
+  @media (max-width:860px){ .location-info{padding:60px 24px;} }
+  .location-map{
+    min-height:340px;
+    background:
+      repeating-linear-gradient(45deg, color-mix(in srgb, var(--accent) 10%, var(--bg-alt)) 0 2px, transparent 2px 22px),
+      var(--bg);
+    display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .pin{
+    width:52px; height:52px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+    background:var(--accent-dark); box-shadow:0 10px 24px -8px rgba(0,0,0,.4);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .pin span{transform:rotate(45deg); color:#fff; font-size:1.1rem;}
+  .info-line{display:flex; gap:14px; margin-bottom:18px; align-items:flex-start;}
+  .info-line .ico{color:var(--accent-dark); font-size:1.1rem; margin-top:2px;}
+  .info-line b{display:block; font-size:.95rem;}
+  .info-line span{color:var(--ink-soft); font-size:.88rem;}
+
+  /* FINAL CTA */
+  .final-cta{
+    text-align:center; padding:100px 24px;
+    background:linear-gradient(135deg, var(--accent-dark), var(--accent) 60%, var(--gold));
+    color:#fff;
+  }
+  .final-cta h2{font-size:clamp(1.8rem,3.4vw,2.6rem); color:#fff; margin-bottom:16px;}
+  .final-cta p{color:rgba(255,255,255,.88); max-width:520px; margin:0 auto 32px; font-size:1.02rem;}
+  .final-cta .btn-primary{
+    background:#fff; color:var(--accent-dark);
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.35);
+  }
+
+  footer{
+    padding:40px 24px; text-align:center; color:var(--ink-soft); font-size:.82rem;
+    border-top:1px solid var(--line);
+  }
+  footer .logo{justify-content:center; display:flex; margin-bottom:10px;}
+
+  /* Sticky WhatsApp */
+  .whatsapp-float{
+    position:fixed; bottom:22px; right:22px; z-index:60;
+    background:#25d366; color:#fff; width:58px; height:58px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:1.6rem;
+    box-shadow:0 12px 28px -8px rgba(0,0,0,.4); text-decoration:none;
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,.5);}
+    70%{box-shadow:0 0 0 14px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><b>Bio</b> Estética</div>
+    <div class="nav-links nav-mobile-hide">
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#sobre">Sobre a Dra.</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#local">Localização</a>
+    </div>
+    <a class="nav-cta" href="https://wa.me/5568999143539?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar agora</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Harmonização Facial & Corporal · Rio Branco, AC</span>
+      <h1>Viva sua <em>Metamorfose 2.0</em></h1>
+      <p class="lead">Procedimentos estéticos com técnica médica, resultado natural e acompanhamento próximo — conduzidos pela Dra. Angélica Rodrigues, Biomédica Esteta.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/5568999143539?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agende sua avaliação →</a>
+        <a class="btn btn-ghost" href="#servicos">Ver procedimentos</a>
+      </div>
+      <div class="trust-row">
+        <span>★ 4.8 <span style="font-weight:400;">no Google</span></span>
+        <span class="dot"></span>
+        <span>19,4 mil <span style="font-weight:400;">seguidores</span></span>
+        <span class="dot"></span>
+        <span>CRBM 8289 <span style="font-weight:400;">registro ativo</span></span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-visual">
+        <div class="badge">
+          <div>
+            <b>+5 anos</b>
+            transformando autoestima em Rio Branco
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="proof-strip">
+  <div class="wrap proof-grid">
+    <div><div class="num">19,4 mil</div><div class="label">Seguidores</div></div>
+    <div><div class="num">4.8 ★</div><div class="label">Avaliação Google</div></div>
+    <div><div class="num">+5 anos</div><div class="label">De clínica ativa</div></div>
+    <div><div class="num">CRBM 8289</div><div class="label">Registro profissional</div></div>
+  </div>
+</div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Procedimentos</span>
+      <h2>Tratamentos sob medida para você</h2>
+      <p>Protocolos personalizados após avaliação individual — sempre com foco em resultado natural.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✦</div>
+        <h3>Botox</h3>
+        <p>Suavização de linhas de expressão com resultado natural e efeito progressivo.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◆</div>
+        <h3>Bioestimulador de Colágeno</h3>
+        <p>Estímulo de colágeno para firmeza e viço da pele ao longo do tempo.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">♡</div>
+        <h3>Bio Lips — Preenchimento Labial</h3>
+        <p>Contorno e volume labial harmonizado com o restante do rosto.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">☀</div>
+        <h3>Laser Day</h3>
+        <p>Tratamentos a laser para manchas, textura e rejuvenescimento da pele.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◎</div>
+        <h3>Procedimentos Corporais</h3>
+        <p>Protocolos de harmonização corporal, incluindo glúteos.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">❖</div>
+        <h3>Limpeza de Pele & Facial</h3>
+        <p>Cuidado facial completo para preparar e manter a saúde da pele.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="resultados">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Resultados</span>
+      <h2>Transformações reais, acompanhamento próximo</h2>
+      <p>Espaço reservado para fotos reais de antes/depois — substituir por imagens autorizadas pelas pacientes.</p>
+    </div>
+    <div class="results-grid">
+      <div class="result-card">
+        <div class="result-photo"><span>Antes / Depois</span></div>
+        <div class="cap"><b>Harmonização Labial</b><span>Resultado após protocolo Bio Lips</span></div>
+      </div>
+      <div class="result-card">
+        <div class="result-photo"><span>Antes / Depois</span></div>
+        <div class="cap"><b>Bioestimulador Facial</b><span>Resultado após 60 dias</span></div>
+      </div>
+      <div class="result-card">
+        <div class="result-photo"><span>Antes / Depois</span></div>
+        <div class="cap"><b>Harmonização Corporal</b><span>Protocolo glúteos</span></div>
+      </div>
+    </div>
+    <p class="disclaimer">Imagens ilustrativas — substituir por fotos reais autorizadas por escrito pelas pacientes antes da publicação.</p>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="wrap authority">
+    <div class="doc-photo"></div>
+    <div>
+      <span class="eyebrow">Quem cuida de você</span>
+      <h2 style="margin:12px 0 16px; font-size:clamp(1.6rem,2.8vw,2.2rem);">Dra. Angélica Rodrigues</h2>
+      <p style="color:var(--ink-soft); font-size:1rem;">Biomédica Esteta responsável técnica pela Clínica Bio Estética, com atuação dedicada à harmonização facial e corporal em Rio Branco.</p>
+      <ul class="credentials">
+        <li><span class="check">✓</span><div><b>CRBM 8289</b> — registro profissional ativo</div></li>
+        <li><span class="check">✓</span><div><b>+5 anos</b> de clínica em funcionamento</div></li>
+        <li><span class="check">✓</span><div><b>19,4 mil seguidores</b> acompanhando o trabalho no Instagram</div></li>
+        <li><span class="check">✓</span><div><b>Avaliação individual</b> antes de qualquer procedimento</div></li>
+      </ul>
+      <div class="cta-row" style="margin-top:28px;">
+        <a class="btn btn-primary" href="https://wa.me/5568999143539" target="_blank" rel="noopener">Falar com a clínica</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="depoimentos" style="background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Depoimentos</span>
+      <h2>O que dizem as pacientes</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Atendimento atencioso do início ao fim, resultado super natural. Recomendo demais."</p>
+        <div class="testi-name">Exemplo de depoimento</div>
+        <div class="testi-tag">Paciente — Rio Branco, AC</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Profissionalismo em cada etapa, me senti segura durante todo o procedimento."</p>
+        <div class="testi-name">Exemplo de depoimento</div>
+        <div class="testi-tag">Paciente — Rio Branco, AC</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p>"Clínica organizada, equipe atenciosa e resultado além do esperado."</p>
+        <div class="testi-name">Exemplo de depoimento</div>
+        <div class="testi-tag">Paciente — Rio Branco, AC</div>
+      </div>
+    </div>
+    <p class="testi-note">Depoimentos de exemplo — substituir por avaliações reais de pacientes (com autorização) antes da publicação.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <div class="section-head">
+      <span class="eyebrow">Dúvidas frequentes</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <details open>
+      <summary>Preciso de avaliação antes de agendar um procedimento?</summary>
+      <p>Sim. Toda paciente passa por uma avaliação individual para definir o protocolo mais indicado.</p>
+    </details>
+    <details>
+      <summary>Quais formas de pagamento são aceitas?</summary>
+      <p>Consulte as opções disponíveis diretamente com a clínica pelo WhatsApp.</p>
+    </details>
+    <details>
+      <summary>Quanto tempo dura o resultado dos procedimentos?</summary>
+      <p>Varia conforme o tipo de tratamento — isso é explicado individualmente durante a avaliação.</p>
+    </details>
+    <details>
+      <summary>A clínica atende apenas em Rio Branco?</summary>
+      <p>O atendimento presencial é na unidade em Rio Branco, AC, no bairro Bosque.</p>
+    </details>
+  </div>
+</section>
+
+<section class="location" id="local">
+  <div class="location-info">
+    <span class="eyebrow">Onde estamos</span>
+    <h2 style="margin:12px 0 26px; font-size:clamp(1.5rem,2.6vw,2rem);">Venha nos visitar</h2>
+    <div class="info-line">
+      <div class="ico">📍</div>
+      <div><b>Endereço</b><span>R. Valério Magalhães, 118 — Bosque, Rio Branco - AC, 69900-685</span></div>
+    </div>
+    <div class="info-line">
+      <div class="ico">📞</div>
+      <div><b>WhatsApp</b><span>(68) 99914-3539</span></div>
+    </div>
+    <div class="info-line">
+      <div class="ico">★</div>
+      <div><b>Avaliação</b><span>4.8 no Google</span></div>
+    </div>
+    <div class="info-line">
+      <div class="ico">📷</div>
+      <div><b>Instagram</b><span>@clinicabioestetica_ac — 19,4 mil seguidores</span></div>
+    </div>
+    <a class="btn btn-primary" style="margin-top:10px;" href="https://wa.me/5568999143539" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+  <div class="location-map">
+    <div class="pin"><span>📍</span></div>
+  </div>
+</section>
+
+<div class="final-cta">
+  <div class="wrap">
+    <h2>Comece sua transformação hoje</h2>
+    <p>Agende sua avaliação e descubra o protocolo ideal para você.</p>
+    <a class="btn btn-primary" href="https://wa.me/5568999143539?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="logo"><b>Bio</b> Estética</div>
+  <p>R. Valério Magalhães, 118 — Bosque, Rio Branco - AC · (68) 99914-3539</p>
+  <p style="margin-top:6px; opacity:.7;">Página de demonstração — desenvolvida como proposta de portfólio.</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/5568999143539?text=Ol%C3%A1!%20Quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+</body>
+</html>
